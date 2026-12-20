@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="theme-color" content="#07142f">
+
+    <title>STORM ROYALE — Chapter 2</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<canvas id="game"></canvas>
+
+<div id="loading">
+
+    <div class="loadingLogo">
+        STORM
+        <span>ROYALE</span>
+    </div>
+
+    <div class="loadingBar">
+        <div></div>
+    </div>
+
+    <div id="loadingText">
+        ПОДКЛЮЧЕНИЕ К 3D-ДВИЖКУ...
+    </div>
+
+</div>
+
+<div id="lobby">
+
+    <header id="navigation">
+
+        <div class="brand">
+            SR<span>2</span>
+        </div>
+
+        <nav>
+
+            <button data-page="play" class="active">
+                PLAY
+            </button>
+
+            <button data-page="locker">
+                LOCKER
+            </button>
+
+            <button data-page="shop">
+                <i class="notification"></i>
+                ITEM SHOP
+            </button>
+
+            <button data-page="pass">
+                BATTLE PASS
+            </button>
+
+            <button data-page="career">
+                CAREER
+            </button>
+
+            <button data-page="settings">
+                ⚙
+            </button>
+
+        </nav>
+
+        <div class="balance">
+            <span class="vcoin">V</span>
+            <span id="balance">5000</span>
+        </div>
+
+        <button id="profile">
+            <span id="avatarLetter">S</span>
+            <i></i>
+        </button>
+
+    </header>
+
+    <main id="playPage">
+
+        <div class="seasonCard glass">
+
+            <div class="seasonNumber">
+                CHAPTER 2
+            </div>
+
+            <div class="seasonArt">
+                <div class="planet"></div>
+                <div class="mountain"></div>
+            </div>
+
+            <div class="seasonBottom">
+
+                <small>SEASON 01</small>
+
+                <h2>NEON ECLIPSE</h2>
+
+                <div class="seasonDots">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="playerTag">
+
+            <div class="crown">♛</div>
+
+            <div>
+                <strong id="playerName">
+                    StormPlayer
+                </strong>
+
+                <span>Not Ready</span>
+            </div>
+
+        </div>
+
+        <section class="modePanel glass">
+
+            <small id="modeCategory">
+                SOLO • 25 PLAYERS
+            </small>
+
+            <h1 id="modeTitle">
+                BATTLE ROYALE
+            </h1>
+
+            <button id="modeButton">
+                SELECT MODE
+                <span>⌄</span>
+            </button>
+
+            <button id="playButton" class="yellow">
+                PLAY
+            </button>
+
+        </section>
+
+        <div id="levelWidget" class="glass">
+
+            <div class="levelCircle">
+
+                <small>LVL</small>
+
+                <strong id="accountLevel">
+                    1
+                </strong>
+
+            </div>
+
+            <div class="xpTrack">
+                <i id="lobbyXP"></i>
+            </div>
+
+        </div>
+
+        <div id="currentSkin">
+            RECRUIT
+        </div>
+
+        <div class="bottomButtons">
+
+            <button id="emoteButton">
+                ♫ EMOTE
+            </button>
+
+            <button id="fullscreenButton">
+                ⛶
+            </button>
+
+        </div>
+
+    </main>
+
+    <section id="modes" class="overlay hidden">
+
+        <div class="modal modeModal">
+
+            <button class="closeModal" id="closeModes">
+                ×
+            </button>
+
+            <h1>SELECT GAME MODE</h1>
+
+            <p>Выбери правила следующего матча.</p>
+
+            <div class="modeGrid">
+
+                <button class="modeCard royale" data-mode="br">
+
+                    <div class="modeSymbol">♛</div>
+
+                    <h2>BATTLE ROYALE</h2>
+
+                    <strong>SOLO • 25 PLAYERS</strong>
+
+                    <p>
+                        Сужающаяся буря, оружие,
+                        строительство и сбор ресурсов.
+                    </p>
+
+                </button>
+
+                <button class="modeCard zero" data-mode="zero">
+
+                    <div class="modeSymbol">ϟ</div>
+
+                    <h2>ZERO BUILD</h2>
+
+                    <strong>SOLO • 25 PLAYERS</strong>
+
+                    <p>
+                        Без строительства. Усиленная
+                        мобильность и перезаряжаемый щит.
+                    </p>
+
+                </button>
+
+                <button class="modeCard rumble" data-mode="team">
+
+                    <div class="modeSymbol">⚔</div>
+
+                    <h2>TEAM RUMBLE</h2>
+
+                    <strong>10 VS 10</strong>
+
+                    <p>
+                        Бесконечные возрождения.
+                        Побеждает команда с 50 устранениями.
+                    </p>
+
+                </button>
+
+                <button class="modeCard duel" data-mode="box">
+
+                    <div class="modeSymbol">⬡</div>
+
+                    <h2>BOX FIGHTS</h2>
+
+                    <strong>1 VS 1</strong>
+
+                    <p>
+                        Закрытая арена, максимальный
+                        боезапас и ресурсы для строительства.
+                    </p>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="collectionPage" class="page hidden">
+
+        <h1 id="collectionTitle">ITEM SHOP</h1>
+
+        <p id="collectionDescription"></p>
+
+        <div class="filterBar">
+
+            <input
+                id="search"
+                placeholder="Поиск костюма..."
+                autocomplete="off"
+            >
+
+            <select id="rarityFilter">
+
+                <option value="all">Все редкости</option>
+
+                <option value="Common">Common</option>
+
+                <option value="Rare">Rare</option>
+
+                <option value="Epic">Epic</option>
+
+                <option value="Legendary">Legendary</option>
+
+            </select>
+
+        </div>
+
+        <div id="collectionCount"></div>
+
+        <div id="skinGrid"></div>
+
+    </section>
+
+    <section id="skinPreview" class="hidden">
+
+        <div id="previewRarity">LEGENDARY</div>
+
+        <h1 id="previewName">RECRUIT</h1>
+
+        <div id="previewDescription">
+            OUTFIT
+        </div>
+
+        <button class="yellow" id="purchaseButton">
+            PURCHASE
+        </button>
+
+        <small>
+            Зажми ЛКМ и вращай персонажа
+        </small>
+
+    </section>
+
+    <section id="passPage" class="page hidden">
+
+        <h1>BATTLE PASS</h1>
+
+        <p>
+            Получай опыт за матчи и забирай награды.
+        </p>
+
+        <div class="passBanner">
+
+            <small>CHAPTER 2 • SEASON 1</small>
+
+            <h2>NEON ECLIPSE</h2>
+
+            <strong id="passLevel">LEVEL 1</strong>
+
+            <div class="passTrack">
+                <i id="passXP"></i>
+            </div>
+
+            <span id="passProgress"></span>
+
+        </div>
+
+        <div id="passRewards"></div>
+
+    </section>
+
+    <section id="careerPage" class="page hidden">
+
+        <h1>CAREER</h1>
+
+        <p>Статистика твоего профиля</p>
+
+        <div id="statistics"></div>
+
+    </section>
+
+    <section id="settingsPage" class="page hidden">
+
+        <h1>SETTINGS</h1>
+
+        <h3>ГРАФИКА</h3>
+
+        <div class="setting">
+
+            <span>Качество графики</span>
+
+            <select id="quality">
+
+                <option value="low">
+                    PERFORMANCE
+                </option>
+
+                <option value="medium">
+                    MEDIUM
+                </option>
+
+                <option value="high">
+                    HIGH
+                </option>
+
+                <option value="ultra">
+                    ULTRA
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="setting">
+
+            <span>Разрешение</span>
+
+            <select id="resolution">
+
+                <option value="720">
+                    HD
+                </option>
+
+                <option value="1080">
+                    FULL HD
+                </option>
+
+                <option value="1440">
+                    2K
+                </option>
+
+                <option value="native">
+                    NATIVE
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="setting">
+
+            <span>Чувствительность мыши</span>
+
+            <input
+                type="range"
+                min="1"
+                max="15"
+                id="sensitivity"
+            >
+
+        </div>
+
+        <div class="setting">
+
+            <span>Звук</span>
+
+            <button id="soundButton">ON</button>
+
+        </div>
+
+        <div class="setting">
+
+            <span>Показывать FPS</span>
+
+            <button id="fpsButton">OFF</button>
+
+        </div>
+
+        <div class="setting">
+
+            <span>Никнейм</span>
+
+            <button id="renameButton">
+                ИЗМЕНИТЬ
+            </button>
+
+        </div>
+
+        <h3>ИМПОРТ КАРТОЧЕК СКИНОВ</h3>
+
+        <p>
+            Выбери два исходных изображения из сообщения.
+            Они будут автоматически разделены на карточки
+            и сохранены в этом браузере.
+        </p>
+
+        <label class="fileButton">
+
+            ИМПОРТ ФОТО №1 — 11 × 12
+
+            <input
+                type="file"
+                id="sheetA"
+                accept="image/*"
+            >
+
+        </label>
+
+        <label class="fileButton">
+
+            ИМПОРТ ФОТО №2 — 19 × 19
+
+            <input
+                type="file"
+                id="sheetB"
+                accept="image/*"
+            >
+
+        </label>
+
+        <div id="importStatus"></div>
+
+        <h3>УПРАВЛЕНИЕ</h3>
+
+        <div class="keyList">
+
+            <span>WASD</span><b>Движение</b>
+
+            <span>Мышь</span><b>Камера</b>
+
+            <span>ЛКМ</span><b>Стрельба</b>
+
+            <span>ПКМ</span><b>Прицеливание</b>
+
+            <span>SHIFT</span><b>Спринт</b>
+
+            <span>SPACE</span><b>Прыжок</b>
+
+            <span>CTRL</span><b>Рывок</b>
+
+            <span>1 / 2</span><b>Оружие</b>
+
+            <span>R</span><b>Перезарядка</b>
+
+            <span>Q</span><b>Стена</b>
+
+            <span>C</span><b>Рампа</b>
+
+            <span>F</span><b>Аптечка</b>
+
+            <span>E</span><b>Взаимодействие</b>
+
+            <span>G</span><b>Щит</b>
+
+            <span>ESC</span><b>Пауза</b>
+
+        </div>
+
+    </section>
+
+</div>
+
+<div id="hud" class="hidden">
+
+    <div id="stormOverlay"></div>
+
+    <div id="damageOverlay"></div>
+
+    <div class="matchInfo">
+
+        <div>
+            <small>ALIVE</small>
+            <strong id="aliveCount">25</strong>
+        </div>
+
+        <div>
+            <small>ELIMS</small>
+            <strong id="killCount">0</strong>
+        </div>
+
+    </div>
+
+    <div id="stormInfo">STORM 00:30</div>
+
+    <div id="teamScore" class="hidden">
+
+        <strong id="blueScore">0</strong>
+
+        <span>GOAL 50</span>
+
+        <strong id="redScore">0</strong>
+
+    </div>
+
+    <canvas id="minimap" width="320" height="320"></canvas>
+
+    <div id="killFeed"></div>
+
+    <div id="crosshair">
+
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+
+        <b></b>
+
+    </div>
+
+    <div id="matchMessage"></div>
+
+    <div id="interaction"></div>
+
+    <div id="respawn"></div>
+
+    <div id="healthPanel">
+
+        <div id="resources">
+            WOOD: 100
+        </div>
+
+        <div id="energyBar" class="healthBar hidden">
+            <i id="energyFill"></i>
+            <span id="energyValue">50</span>
+        </div>
+
+        <div class="healthBar">
+
+            <i id="shieldFill"></i>
+
+            <span id="shieldValue">
+                ◈ 50
+            </span>
+
+        </div>
+
+        <div class="healthBar">
+
+            <i id="healthFill"></i>
+
+            <span id="healthValue">
+                ✚ 100
+            </span>
+
+        </div>
+
+        <div id="dashInfo">
+            DASH READY
+        </div>
+
+    </div>
+
+    <div id="weaponPanel">
+
+        <div id="ammoDisplay">30 / 180</div>
+
+        <div id="weaponLabel">ASSAULT RIFLE</div>
+
+        <div class="inventory">
+
+            <div id="weapon0" class="slot rifle">
+
+                <small>1</small>
+
+                <div class="gunIcon">➤</div>
+
+                <b id="ammo0">30</b>
+
+            </div>
+
+            <div id="weapon1" class="slot shotgun">
+
+                <small>2</small>
+
+                <div class="gunIcon">➠</div>
+
+                <b id="ammo1">6</b>
+
+            </div>
+
+            <div class="slot heal">
+
+                <small>F</small>
+
+                <div>✚</div>
+
+                <b id="medCount">2</b>
+
+            </div>
+
+            <div class="slot shield">
+
+                <small>G</small>
+
+                <div>◈</div>
+
+                <b id="potionCount">2</b>
+
+            </div>
+
+        </div>
+
+        <div id="buildHelp">
+            Q WALL • C RAMP
+        </div>
+
+    </div>
+
+    <div id="gameHint">
+        SHIFT SPRINT • CTRL DASH • SPACE JUMP
+    </div>
+
+</div>
+
+<div id="pauseScreen" class="overlay hidden">
+
+    <div class="resultPanel">
+
+        <h1 id="pauseTitle">PAUSED</h1>
+
+        <div id="resultInfo"></div>
+
+        <button id="resumeButton" class="yellow">
+            RESUME
+        </button>
+
+        <button id="leaveButton">
+            RETURN TO LOBBY
+        </button>
+
+    </div>
+
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<div id="fps" class="hidden">60 FPS</div>
+
+<script>
+window.addEventListener("error",function(event){
+    const loading=document.getElementById("loadingText");
+
+    if(loading&&!document.getElementById("loading").classList.contains("hidden")){
+        loading.textContent=event.message||
+            "Ошибка загрузки. Проверь подключение к интернету и WebGL.";
+    }
+});
+</script>
+
+<script type="module" src="game.js"></script>
+
+</body>
+</html>
